@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (f: {
   pname = "zmx-bin";
-  version = "1.0.1";
+  version = "1.0.2";
   __structuredAttrs = true;
 
   dontUnpack = true;
   src = fetchurl {
     url = "https://github.com/neurosnap/zmx/releases/download/v${f.version}/zmx-${f.version}-linux-x86_64.tar.gz";
-    sha256 = "sha256-RzGf+fMwtl4U3HmVF2mdE8XzIoINCKvsq5n4sYvqqi0=";
+    sha256 = "sha256-K3SbBNofCaYNCLKWsMtTBAj0VnO9HibWwAS32W029N0=";
   };
 
   nativeBuildInputs = [
