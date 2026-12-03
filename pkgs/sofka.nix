@@ -9,15 +9,15 @@
 
 rustPlatform.buildRustPackage (f: {
   pname = "sofka";
-  version = "0.39.0";
+  version = "0.41.0";
 
   src = fetchFromGitHub {
     owner = "nklmilojevic";
     repo = "sofka";
     tag = "v${f.version}";
-    hash = "sha256-N9u/v/pcBToekkuAWj0m/hjj1hqIQu3a+d/9mN9mzOI=";
+    hash = "sha256-8Ah9kFS+skdcZBrT7AM9vx5+KAXgWzwUG9j1gWervfM=";
   };
-  cargoHash = "sha256-JTzaEWGQc5LkImjNxGmf9tbw+a3AnQz64nfkU9f5so0=";
+  cargoHash = "sha256-PH3IxlScOpSn/0lkY2RhGUONKV8YqzQO0avv0C1nVqk=";
 
   buildInputs = [
     cmake
