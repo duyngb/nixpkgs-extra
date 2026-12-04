@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  rust_1_98,
+  rustPlatform,
   fetchFromGitHub,
   installShellFiles,
   gitMinimal,
@@ -11,9 +11,7 @@
   nix-update-script,
   versionCheckHook,
 }:
-let
-  rustPlatform = rust_1_98.packages.stable.rustPlatform;
-in
+
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jujutsu";
   version = "0.48.0";
