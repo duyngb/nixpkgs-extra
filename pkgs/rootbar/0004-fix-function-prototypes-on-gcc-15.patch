@@ -1,7 +1,7 @@
-From f2812c1f00cc635289371ba2e09cd2894a8e41b7 Mon Sep 17 00:00:00 2001
+From 0837ad43e86744aeadbe8fddb0e549ad4edb621b Mon Sep 17 00:00:00 2001
 From: duyngb <sau.nguyen@outlook.com>
 Date: Sun, 31 May 2026 09:00:35 +0700
-Subject: [PATCH] Fix function prototypes on gcc 15
+Subject: [PATCH] fix function prototypes on gcc 15
 
 ---
  inc/map.h |  2 +-

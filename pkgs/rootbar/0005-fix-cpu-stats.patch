@@ -1,7 +1,7 @@
-From 3f9fa7fc6ada2756e05b1f7276e192038da96734 Mon Sep 17 00:00:00 2001
+From edd478947b0fa46cd0d3f55d20c5a3e36e12690c Mon Sep 17 00:00:00 2001
 From: duyngb <sau.nguyen@outlook.com>
 Date: Sat, 10 Oct 2026 17:30:29 +0700
-Subject: [PATCH] fix cpu stats collecting
+Subject: [PATCH] fix cpu stats
 
 ---
  plugins/cpu.c | 50 +++++++++++++++++++++++---------------------------

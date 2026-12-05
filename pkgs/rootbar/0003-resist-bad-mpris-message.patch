@@ -1,7 +1,7 @@
-From e6a20b62ba7dcb90262e921fb8f389d052cfc247 Mon Sep 17 00:00:00 2001
+From ccfc19857f8a317b620eab1800d23c55d08cc070 Mon Sep 17 00:00:00 2001
 From: clippy <clippy@localhost>
 Date: Sun, 17 Dec 2023 20:57:21 +0700
-Subject: [PATCH] Fix crash on bad MPRIS messages
+Subject: [PATCH] resist bad mpris message
 
 ---
  plugins/mpris.c | 13 ++++++++++---

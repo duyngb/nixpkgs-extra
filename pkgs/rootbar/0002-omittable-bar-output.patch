@@ -1,7 +1,7 @@
-From 57abf3dcf485ba7c5e992497b1a90812abce024a Mon Sep 17 00:00:00 2001
+From bdedd7435b663ef56c18e1c1ddaca53dc0e6e144 Mon Sep 17 00:00:00 2001
 From: clippy <clippy@localhost>
 Date: Sun, 20 Aug 2023 10:00:27 +0700
-Subject: [PATCH] Allow bar's output to be omitted
+Subject: [PATCH] omittable bar output
 
 ---
  src/bar.c | 8 ++++++--
