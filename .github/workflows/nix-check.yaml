@@ -1,14 +1,11 @@
 name: nix-check
-
 on:
   push:
     branches-ignore:
-      - main
-
+    - main
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   nix-check:
     runs-on: ubuntu-latest
@@ -19,10 +16,8 @@ jobs:
     # Disabling this save ~2m for each run.
     # - name: Free Disk Space (Ubuntu)
     #   uses: jlumbroso/free-disk-space@v1.3.1
-
     - name: Checkout
       uses: actions/checkout@v7
-
     - name: Install nix
       uses: cachix/install-nix-action@v31
       with:
@@ -34,7 +29,6 @@ jobs:
           extra-substituters = https://cache.nixos-cuda.org
           extra-trusted-public-keys = cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
           experimental-features = nix-command flakes
-
     - name: Restore and save nix store
       uses: nix-community/cache-nix-action@v7
       with:
@@ -47,24 +41,15 @@ jobs:
         purge-prefixes: nix-${{ runner.os }}
         purge-created: PT30M
         purge-primary-key: never
-
     - name: Enable cachix
       uses: cachix/cachix-action@v17
       with:
         name: duyngb
-        authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-        pushFilter: "(-source$|-vendor$|-vendor-staging$|-go-modules$)"
-
+        authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        pushFilter: (-source$|-vendor$|-vendor-staging$|-go-modules$)
     - name: Pin nixpkgs
       run: nix registry pin nixpkgs github:NixOS/nixpkgs/nixos-26.05
-
     - name: Add nix-fast-build
       run: nix profile add nixpkgs#nix-fast-build
-
     - name: Run nix check
-      run:
-        nix-fast-build
-          --no-download
-          --skip-cached
-          --no-nom
-          --max-jobs 1
+      run: nix-fast-build --no-download --skip-cached --no-nom --max-jobs 1
