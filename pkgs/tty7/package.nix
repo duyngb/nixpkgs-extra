@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  aws-lc,
   cmake,
   fontconfig,
   freetype,
@@ -46,6 +47,7 @@ rustPlatform.buildRustPackage (f: {
   ];
 
   buildInputs = [
+    aws-lc
     libclang
     fontconfig
     freetype

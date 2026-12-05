@@ -5,6 +5,7 @@
   openssl,
   pkg-config,
   perl,
+  libgit2,
 }:
 
 rustPlatform.buildRustPackage (final: {
@@ -25,7 +26,10 @@ rustPlatform.buildRustPackage (final: {
     perl
   ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    libgit2
+    openssl
+  ];
 
   # NOTE (since v2.30.0): some tests are borked.
   doCheck = false;

@@ -3,12 +3,15 @@
   fetchFromGitHub,
   rustPlatform,
   installShellFiles,
+  aws-lc,
   onnxruntime,
   openssl,
   pkg-config,
 }:
 
 rustPlatform.buildRustPackage (f: {
+  __structuredAttrs = true;
+
   pname = "codegraph-cam";
   version = "0.0.0-20261006";
 
@@ -30,6 +33,7 @@ rustPlatform.buildRustPackage (f: {
   ];
 
   buildInputs = [
+    aws-lc
     onnxruntime
     openssl
   ];

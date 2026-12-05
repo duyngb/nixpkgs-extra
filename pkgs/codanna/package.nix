@@ -6,9 +6,12 @@
   openssl,
   pkg-config,
   makeBinaryWrapper,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (f: {
+  __structuredAttrs = true;
+
   pname = "codanna";
   version = "0.17.1";
 
@@ -39,6 +42,7 @@ rustPlatform.buildRustPackage (f: {
   buildInputs = [
     onnxruntime
     openssl
+    zstd
   ];
 
   nativeBuildInputs = [

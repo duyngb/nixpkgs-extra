@@ -1,13 +1,22 @@
 {
   lib,
   fetchFromGitHub,
+  clangStdenv,
   rustPlatform,
   installShellFiles,
+  pkg-config,
   cmake,
   nix-update-script,
+  aws-lc,
+  zstd,
+  useMoldLinker,
+  withMold ? with clangStdenv.hostPlatform; isUnix && !isDarwin,
 }:
 
-rustPlatform.buildRustPackage (f: {
+let
+  stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
+in
+rustPlatform.buildRustPackage.override { inherit stdenv; } (f: {
   pname = "sofka";
   version = "0.41.0";
 
@@ -20,9 +29,16 @@ rustPlatform.buildRustPackage (f: {
   cargoHash = "sha256-PH3IxlScOpSn/0lkY2RhGUONKV8YqzQO0avv0C1nVqk=";
 
   buildInputs = [
+    aws-lc
     cmake
     installShellFiles
+    zstd
   ];
+
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
   postInstall = ''
     installShellCompletion --cmd sofka \
       --bash <($out/bin/sofka completion bash) \

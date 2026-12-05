@@ -44,25 +44,18 @@
         {
           inherit (pkgs)
             agentsview-bin
-            codanna
-            codegraph-cam
-            dbdelve
             encoredev
             hax
             herdr
             jjui
             jujutsu
             kwok
-            llama-cpp
-            llama-cpp-cuda
             lumen-diff
             otel-tui
             playerctl
             rootbar
-            slopdex-bin
             sofka
             terminus-vi
-            tty7
             tuios
             windowtolayer
             zmx-bin

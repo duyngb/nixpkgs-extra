@@ -11,9 +11,11 @@
   libxkbcommon,
   pkg-config,
   psqlodbc,
+  sqlite,
   unixodbc,
   vulkan-loader,
   wayland,
+  zstd,
 }:
 
 let
@@ -26,6 +28,8 @@ let
 in
 
 rustPlatform.buildRustPackage (f: {
+  __structuredAttrs = true;
+
   pname = "dbdelve";
   version = "0.8.0";
 
@@ -49,8 +53,10 @@ rustPlatform.buildRustPackage (f: {
     libxcb
     libxkbcommon
     psqlodbc
+    sqlite
     unixodbc
     wayland
+    zstd
   ];
 
   nativeBuildInputs = [
