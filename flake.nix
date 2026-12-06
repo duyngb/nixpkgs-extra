@@ -45,6 +45,7 @@
           inherit (pkgs)
             agentsview-bin
             encoredev
+            funes
             hax
             herdr
             jjui
