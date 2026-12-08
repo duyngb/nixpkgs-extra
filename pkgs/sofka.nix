@@ -18,15 +18,15 @@ let
 in
 rustPlatform.buildRustPackage.override { inherit stdenv; } (f: {
   pname = "sofka";
-  version = "0.41.0";
+  version = "0.42.2";
 
   src = fetchFromGitHub {
     owner = "nklmilojevic";
     repo = "sofka";
     tag = "v${f.version}";
-    hash = "sha256-8Ah9kFS+skdcZBrT7AM9vx5+KAXgWzwUG9j1gWervfM=";
+    hash = "sha256-Uxb8VVKVmj1EzqNaCKaZeAQqLv27MRgwwkk951v+xqM=";
   };
-  cargoHash = "sha256-PH3IxlScOpSn/0lkY2RhGUONKV8YqzQO0avv0C1nVqk=";
+  cargoHash = "sha256-bj7m0wYkNCrdiGKhcZZ+zj3Wlr14dt850uHIE+bGug4=";
 
   buildInputs = [
     aws-lc
@@ -52,6 +52,7 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (f: {
 
   meta = {
     homepage = "https://sofka.rs";
+    changelog = "https://github.com/nklmilojevic/sofka/blob/${f.src.tag}/CHANGELOG.md";
     license = [
       lib.licenses.mit
       lib.licenses.asl20
