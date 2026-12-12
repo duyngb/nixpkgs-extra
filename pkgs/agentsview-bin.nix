@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (rec {
   pname = "agentsview-bin";
-  version = "0.50.0";
+  version = "0.51.0";
 
   src = fetchurl {
     url = "https://github.com/kenn-io/agentsview/releases/download/v${version}/agentsview_${version}_linux_amd64.tar.gz";
-    sha256 = "sha256-TiJosrKLtJMvHoS16L6+AC2mnh2DDYg17zQ8QAcLMrY=";
+    sha256 = "sha256-2jcK9UfPJE1zZf+1liX50ooMe4W6ZrP8WPrl98QJKDo=";
   };
 
   dontUnpack = true; # archive has no top-level dir
