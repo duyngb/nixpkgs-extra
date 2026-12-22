@@ -52,6 +52,7 @@
             jujutsu
             kwok
             lumen-diff
+            md6el
             otel-tui
             playerctl
             rootbar

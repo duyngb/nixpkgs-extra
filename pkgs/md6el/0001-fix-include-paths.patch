@@ -1,0 +1,37 @@
+From c2ab7c1e5ccdbbb6450563dc4a2c0c17f8e2cc65 Mon Sep 17 00:00:00 2001
+From: duyngb <sau.nguyen@outlook.com>
+Date: Tue, 22 Dec 2026 22:04:02 +0700
+Subject: [PATCH] fix include paths
+
+---
+ src/mdparse.h    | 1 +
+ src/sixelout.cpp | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/mdparse.h b/src/mdparse.h
+index d4450a4..33f7362 100644
+--- a/src/mdparse.h
++++ b/src/mdparse.h
+@@ -7,6 +7,7 @@
+ #include <memory>
+ #include <string>
+ #include <vector>
++#include <cstdint>
+ 
+ namespace md {
+ 
+diff --git a/src/sixelout.cpp b/src/sixelout.cpp
+index 2447432..e8874b5 100644
+--- a/src/sixelout.cpp
++++ b/src/sixelout.cpp
+@@ -1,6 +1,6 @@
+ #include "sixelout.h"
+ 
+-#include <sixel/sixel.h>
++#include <sixel.h>
+ 
+ struct SixelOut::Impl {
+   sixel_encoder_t *enc = nullptr;
+-- 
+2.56.1
+
